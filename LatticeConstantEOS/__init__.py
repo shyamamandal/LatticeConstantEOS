@@ -1,16 +1,6 @@
 # LatticeConstantEOS/__init__.py
+from .bcc import run_bcc
+from .fcc import run_fcc
+from .hcp import run_hcp
 
-"""
-LatticeConstantEOS package
-
-Modules:
-- bcc : Equation of state analysis for BCC metals
-- fcc : Equation of state analysis for FCC metals
-- hcp : Equation of state analysis for HCP metals
-"""
-
-from .bcc import plot_eos_bcc
-from .fcc import plot_eos_fcc
-from .hcp import plot_eos_hcp
-
-__all__ = ['plot_eos_bcc', 'plot_eos_fcc', 'plot_eos_hcp']
+__all__ = ["run_bcc", "run_fcc", "run_hcp"]
