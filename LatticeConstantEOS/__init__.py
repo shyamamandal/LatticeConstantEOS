@@ -1,18 +1,16 @@
 # LatticeConstantEOS/__init__.py
 
 """
-LatticeConstantEOS Package
-=========================
-Functions to fit Equation of State (EOS) for FCC, BCC, and HCP lattices
-and calculate lattice constants from energy vs. volume data.
+LatticeConstantEOS package
+
+Modules:
+- bcc : Equation of state analysis for BCC metals
+- fcc : Equation of state analysis for FCC metals
+- hcp : Equation of state analysis for HCP metals
 """
 
-from .fcc import plot_eos_fcc
 from .bcc import plot_eos_bcc
+from .fcc import plot_eos_fcc
 from .hcp import plot_eos_hcp
 
-__all__ = [
-    "plot_eos_fcc",
-    "plot_eos_bcc",
-    "plot_eos_hcp"
-]
+__all__ = ['plot_eos_bcc', 'plot_eos_fcc', 'plot_eos_hcp']
