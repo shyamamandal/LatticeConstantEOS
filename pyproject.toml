@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "LatticeConstantEOS"
+version = "0.1.0"
+description = "EOS-based lattice constant calculation for FCC, BCC, and HCP metals"
+authors = [
+    { name = "Shyama Charan Mandal" }
+]
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.8"
+dependencies = [
+    "numpy",
+    "scipy",
+    "ase",
+    "matplotlib"
+]
+
+[project.scripts]
+lattice-eos = "LatticeConstantEOS.cli:main"
