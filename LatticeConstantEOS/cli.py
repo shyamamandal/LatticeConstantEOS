@@ -1,36 +1,34 @@
-#!/usr/bin/env python3
-import sys
-from importlib import import_module
+import argparse
+from .all_fcc_lattice_constant import calculate_fcc_lattice_constant
+from .all_bcc_lattice_constant import calculate_bcc_lattice_constant
+from .all_hcp_lattice_constant import calculate_hcp_lattice_constant
+
 
 def main():
-    if len(sys.argv) != 3:
-        print("Usage: lc <metal_name> <lattice_type>")
-        print("Example: lc Pt fcc")
-        sys.exit(1)
+    parser = argparse.ArgumentParser(
+        description="Calculate lattice constants using EOS fitting"
+    )
+    parser.add_argument(
+        "--structure",
+        choices=["fcc", "bcc", "hcp"],
+        required=True,
+        help="Crystal structure"
+    )
+    parser.add_argument(
+        "--data",
+        required=True,
+        help="Energy–volume data file"
+    )
 
-    metal_name = sys.argv[1]
-    lattice_type = sys.argv[2].lower()
+    args = parser.parse_args()
 
-    # dynamically import the proper module
-    try:
-        module = import_module(f"LatticeConstantEOS.all_{lattice_type}_lattice_constant")
-    except ModuleNotFoundError:
-        print(f"Unknown lattice type '{lattice_type}'. Use bcc, fcc, or hcp.")
-        sys.exit(1)
+    if args.structure == "fcc":
+        calculate_fcc_lattice_constant(args.data)
+    elif args.structure == "bcc":
+        calculate_bcc_lattice_constant(args.data)
+    elif args.structure == "hcp":
+        calculate_hcp_lattice_constant(args.data)
 
-    if metal_name not in module.metal_data:
-        print(f"{metal_name} not found in {lattice_type} database")
-        sys.exit(1)
-
-    # Call the proper function depending on lattice
-    if lattice_type in ["bcc", "fcc"]:
-        v0, e0, B, a = module.plot_eos_with_lattice_constant(*module.metal_data[metal_name], metal_name)
-        print(f"{metal_name} {lattice_type.upper()}: a = {a:.3f} Å, v0 = {v0:.2f} Å³, B = {B:.2f} GPa")
-
-    elif lattice_type == "hcp":
-        # HCP returns extra c/a ratio
-        v0, e0, B, a, c_over_a = module.plot_eos_with_lattice_constant_hcp(*module.metal_data[metal_name], metal_name)
-        print(f"{metal_name} HCP: a = {a:.3f} Å, c/a = {c_over_a:.3f}, v0 = {v0:.2f} Å³, B = {B:.2f} GPa")
 
 if __name__ == "__main__":
     main()
