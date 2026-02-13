@@ -11,7 +11,7 @@ setup(
         "numpy",
     ],
     python_requires='>=3.8',
-    description="Compute BCC, FCC, and HCP lattice constants using EOS",
-    author="Your Name",
+    description="Compute BCC, FCC, and HCP lattice constants using EOS. All data is based on beef-vdW functional.",
+    author="Shyama Charan Mandal",
     url="https://github.com/yourusername/LatticeConstantEOS",
 )
