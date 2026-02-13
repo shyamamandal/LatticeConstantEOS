@@ -1,9 +1,5 @@
-from .all_bcc_lattice_constant import calculate_bcc_lattice_constant
-from .all_fcc_lattice_constant import calculate_fcc_lattice_constant
-from .all_hcp_lattice_constant import calculate_hcp_lattice_constant
+from .bcc import compute_bcc_lattice_constant
+from .fcc import compute_fcc_lattice_constant
+from .hcp import compute_hcp_lattice_constant
 
-__all__ = [
-    "calculate_bcc_lattice_constant",
-    "calculate_fcc_lattice_constant",
-    "calculate_hcp_lattice_constant",
-]
+__all__ = ["compute_bcc_lattice_constant", "compute_fcc_lattice_constant", "compute_hcp_lattice_constant"]
