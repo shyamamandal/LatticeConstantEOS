@@ -6,7 +6,8 @@ from .data import bcc_data
 def plot_eos_bcc(volumes, energies, metal_name):
     eos = EquationOfState(volumes, energies, eos='birchmurnaghan')
     v0, e0, B = eos.fit()
-    a = (v0 ** (1/3)) / 3
+    lc_cons = (v0 ** (1/3))
+    a = lc_cons/3
 
     plt.figure(figsize=(10,8))
     fig = eos.plot(show=False)
@@ -20,9 +21,7 @@ def plot_eos_bcc(volumes, energies, metal_name):
     plt.xticks(fontsize=22)
     plt.yticks(fontsize=22)
 
-    ax.text(0.05, 0.95, f'{metal_name} BCC lattice constant: a={a:.3f} Å',
-            transform=ax.transAxes, fontsize=20, fontweight='bold',
-            verticalalignment='top', bbox=dict(facecolor='white', alpha=0.8))
+    ax.text(0.05, 0.95, f'{metal_name} BCC lattice constant is: a={a:.3f} Å', transform=ax.transAxes, fontsize=20, fontweight='bold', verticalalignment='top', bbox=dict(facecolor='white', alpha=0.8))
     plt.tight_layout()
     plt.show()
 
