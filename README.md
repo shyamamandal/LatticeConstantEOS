@@ -9,3 +9,12 @@ using equation-of-state (EOS) fitting from DFT energy–volume data.
 git clone https://github.com/yourusername/LatticeConstantEOS.git
 cd LatticeConstantEOS
 pip install .
+
+
+Example
+
+from LatticeConstantEOS import compute_bcc_lattice_constant, compute_fcc_lattice_constant, compute_hcp_lattice_constant
+
+v0, e0, B, a = compute_bcc_lattice_constant("Ti")
+v0, e0, B, a = compute_fcc_lattice_constant("Cu")
+v0, e0, B, a, c = compute_hcp_lattice_constant("Ti")
