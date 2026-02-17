@@ -39,6 +39,11 @@ def plot_eos_hcp(volumes, energies, metal_name, a0, c0):
         line.set_linewidth(5)
         line.set_markersize(15)
 
+    plt.xlabel('Volume (Å³)', fontsize=22, fontweight='bold')
+    plt.ylabel('Energy (eV)', fontsize=22, fontweight='bold')
+    plt.xticks(fontsize=22)
+    plt.yticks(fontsize=22)
+    
     ax.text(
         0.05, 0.95,
         f"{metal_name} (HCP)\n"
