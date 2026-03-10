@@ -5,7 +5,7 @@ A Python package to calculate lattice constants of FCC, BCC, and HCP metals usin
 ## Installation
 
 ```bash
-git clone https://github.com/yourusername/LatticeConstantEOS.git
+git clone https://github.com/shyamamandal/LatticeConstantEOS.git
 cd LatticeConstantEOS
 pip install .
 
