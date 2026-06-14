@@ -25,4 +25,4 @@ v0, e0, B, a, _, c = compute_hcp_lattice_constant("Ti")
 ## Citation
 
 Contributors:
-Shyama Charan Mandal, Frank Abild-Pedersen
+Shyama Charan Mandal and Frank Abild-Pedersen
