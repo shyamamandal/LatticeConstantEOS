@@ -18,4 +18,3 @@ from LatticeConstantEOS import compute_bcc_lattice_constant, compute_fcc_lattice
 v0, e0, B, a = compute_bcc_lattice_constant("Ti")
 v0, e0, B, a = compute_fcc_lattice_constant("Cu")
 v0, e0, B, a, _, c = compute_hcp_lattice_constant("Ti")
-'''
