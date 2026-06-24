@@ -1,6 +1,6 @@
 # LatticeConstantEOS
 
-A Python package to calculate lattice constants of FCC, BCC, and HCP metals using equation-of-state (EOS) fitting from DFT energy–volume data. All the data is based on the beef-vdW functional in VASP.
+Python script to calculate lattice constants of FCC, BCC, and HCP metals using equation-of-state (EOS) fitting from DFT energy–volume data. All the data is based on the beef-vdW functional in VASP.
 
 ## Installation
 
